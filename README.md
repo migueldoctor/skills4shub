@@ -18,53 +18,27 @@ To unset the Testcontainers host override:
 unset TESTCONTAINERS_HOST_OVERRIDE
 ```
 
----
-
-## 2. Remove the `TestContainersConfiguration` Class
-
-Delete the `TestContainersConfiguration` class if it exists in the project.
 
 ---
 
-## 3. Configure Testcontainers in the Main Test Class
+## 2. Run the Application
 
-Update your main test class:
-
-```java
-import org.springframework.boot.SpringApplication;
-import org.testcontainers.postgresql.PostgreSQLContainer;
-
-public class TestSkills4shubApplication {
-
-    static final PostgreSQLContainer<?> postgres;
-
-    static {
-        postgres = new PostgreSQLContainer<>("postgres:17-alpine");
-        postgres.start();
-
-        System.setProperty("spring.datasource.url", postgres.getJdbcUrl());
-        System.setProperty("spring.datasource.username", postgres.getUsername());
-        System.setProperty("spring.datasource.password", postgres.getPassword());
-    }
-
-    public static void main(String[] args) {
-        // System.setProperty("spring.devtools.restart.enabled", "false");
-
-        SpringApplication.from(AiupPetclinicApplication::main)
-                .run(args);
-    }
-}
-```
-
----
-
-## 4. Run the Application
+This runs the app in test mode running the class: TestSkills4shubApplication
 
 ```bash
 ./mvnw spring-boot:test-run
 ```
 
 ---
+
+## 3. Run the tests
+
+This runs the tests starting on: Skills4shubApplicationTests
+
+```bash
+./mvnw test
+```
+
 
 # Cleanup
 
