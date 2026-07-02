@@ -1,0 +1,111 @@
+# =========================
+# Maven
+# =========================
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+
+# Maven Wrapper
+.mvn/wrapper/maven-wrapper.jar
+
+# =========================
+# Java
+# =========================
+*.class
+*.log
+*.ctxt
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# JVM
+hs_err_pid*
+replay_pid*
+
+# =========================
+# IDE - VS Code
+# =========================
+.vscode/
+
+# =========================
+# IDE - IntelliJ IDEA
+# =========================
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# =========================
+# OS Files
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# Logs
+# =========================
+logs/
+*.log
+
+# =========================
+# Spring Boot
+# =========================
+application-local.properties
+application-dev.properties
+application-pre.properties
+application-secrets.properties
+
+# Environment files
+.env
+.env.*
+
+# =========================
+# Testcontainers
+# =========================
+.testcontainers.properties
+
+# =========================
+# Generated Sources
+# =========================
+target/generated-sources/
+target/generated-test-sources/
+
+# jOOQ generated code (if regenerated during build)
+# Uncomment if you don't want generated code in Git
+# src/main/generated/
+
+# =========================
+# Vaadin
+# =========================
+node_modules/
+frontend/generated/
+vite.generated.ts
+
+# Vaadin production build output
+src/main/bundles/
+
+# =========================
+# Coverage & Reports
+# =========================
+coverage/
+jacoco.exec
+jacoco/
+surefire-reports/
+failsafe-reports/
+
+# =========================
+# Misc
+# =========================
+*.swp
+*.swo
+*~
