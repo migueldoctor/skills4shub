@@ -1,5 +1,19 @@
 # SSD Template
 
+
+## STEP UPDATES:
+Execute the skill /implement UC-001 so the skill reads the use case spec, the entity model, and the generated jOOQ classes, and produces:
+
+- A jOOQ-based repository (BookRepository) in the domain package
+- A service layer if the flow needs business logic
+- A Vaadin view (SearchCatalogView) in the ui package, wired to MainLayout
+- DTOs / records for the data passed between layers
+
+Run the app via TestApplication (in this case TestSkills4shubApplication.java) from your IDE and click through the flow. You should be able to type a query, see the Grid filter, and see the results sorted as the spec requires.
+
+NOTE: In some IDE's like visual studio, the gereated classes might not be recognized by the editor. In this case run ./mvnw generate-sources
+
+
 ## 1. Configure Environment on macOS
 
 Set up Java and Testcontainers environment variables:
