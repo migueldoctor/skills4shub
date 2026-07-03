@@ -1,5 +1,21 @@
 # SSD Template
 
+## STEP UPDATES:
+
+The skill /flyway-migration reads the entity model and the use case spec and emits a versioned Flyway script under src/main/resources/db/migration/. 
+The starter already contains V001__create_app_user.sql, so the skill produces a new version (e.g. V002__create_member_book_loan.sql) for the missing tables, including:
+
+- CREATE TABLE statements
+- Primary and foreign keys including
+- NOT NULL constraints driven by the validation rules in the entity model
+- Useful indexes
+- Seed data linking the seeded alice user to a freshly inserted member row
+
+Run ./mvnw compile once after this step — it will start a Testcontainers Postgres, apply the migration, and regenerate the jOOQ metamodel so the next step has typed references to your new tables.
+
+NOTE: In some IDE's like visual studio, the gereated classes might not be recognized by the editor. In this case run ./mvnw generate-sources
+
+
 ## 1. Configure Environment on macOS
 
 Set up Java and Testcontainers environment variables:
