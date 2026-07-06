@@ -1,18 +1,11 @@
 package ai.sinai.aivioai.skills.hub.skills4shub.database.repositories;
 
 import ai.sinai.aivioai.skills.hub.skills4shub.database.dto.SkillDto;
-import ai.sinai.aivioai.skills.hub.skills4shub.database.tables.records.SkillRecord;
 import org.jooq.DSLContext;
 import org.jooq.Records;
-import org.jooq.types.YearToSecond;
 import org.springframework.stereotype.Repository;
-import ai.sinai.aivioai.skills.hub.skills4shub.database.tables.Skill;
-import ai.sinai.aivioai.skills.hub.skills4shub.database.tables.User;
-
-import java.time.LocalDateTime;
 import java.util.List;
 
-import static ai.sinai.aivioai.skills.hub.skills4shub.database.Public.PUBLIC;
 import static ai.sinai.aivioai.skills.hub.skills4shub.database.tables.Skill.SKILL;
 import static ai.sinai.aivioai.skills.hub.skills4shub.database.tables.User.USER;
 
