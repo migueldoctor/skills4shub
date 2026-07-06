@@ -2,14 +2,32 @@
 
 
 ## STEP UPDATES:
-Execute the skill /implement UC-001 so the skill reads the use case spec, the entity model, and the generated jOOQ classes, and produces:
+After running the skill /browserless-test UC-001 a Browse Skills Catalog tests using Vaadin Browserless Testing was created. Here's what was implemented:
 
-- A jOOQ-based repository (BookRepository) in the domain package
-- A service layer if the flow needs business logic
-- A Vaadin view (SearchCatalogView) in the ui package, wired to MainLayout
-- DTOs / records for the data passed between layers
+Files Created:
 
-Run the app via TestApplication (in this case TestSkills4shubApplication.java) from your IDE and click through the flow. You should be able to type a query, see the Grid filter, and see the results sorted as the spec requires.
+1. UseCase annotation - src/main/java/ai/sinai/aivioai/skills/hub/skills4shub/usecase/UseCase.java
+  - Annotation for mapping test methods to use case scenarios
+2. Test data - src/test/resources/db/migration/V007__uc001_test_data.sql
+  - Test user and skills for testing
+3. Test class - UC001BrowseSkillsCatalogTest.java
+  - 3 test methods covering:
+      - Main Success Scenario: Browsing skills catalog with 2 skills (VERIFIED + PENDING)
+    - No Skills Available: Empty catalog alternative flow
+    - Catalog Unavailable: Error handling verification
+
+Test Results:
+
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
+BUILD SUCCESS
+
+Key Implementation Details:
+
+- Extends AbstractBrowserlessTest (extends SpringBrowserlessTest)
+- Uses navigate("skills", SkillListView.class) to navigate to the view
+- Uses $() component queries with H2 header as anchor to scope to the correct view
+- Uses @BeforeEach to insert test data before each test
+- Uses @AfterEach to clean up test data after each test
 
 NOTE: In some IDE's like visual studio, the gereated classes might not be recognized by the editor. In this case run ./mvnw generate-sources
 
