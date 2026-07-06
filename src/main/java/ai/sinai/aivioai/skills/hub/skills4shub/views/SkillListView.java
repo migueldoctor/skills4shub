@@ -2,7 +2,6 @@ package ai.sinai.aivioai.skills.hub.skills4shub.views;
 
 import ai.sinai.aivioai.skills.hub.skills4shub.database.dto.SkillDto;
 import ai.sinai.aivioai.skills.hub.skills4shub.database.repositories.SkillRepository;
-import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.html.H2;
 import com.vaadin.flow.component.html.Paragraph;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;

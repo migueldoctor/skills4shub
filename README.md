@@ -2,14 +2,11 @@
 
 
 ## STEP UPDATES:
-Execute the skill /implement UC-001 so the skill reads the use case spec, the entity model, and the generated jOOQ classes, and produces:
+In this step we don't run any skill. We just prepare the project by creating the file AbstractBrowserlessTest.java 
 
-- A jOOQ-based repository (BookRepository) in the domain package
-- A service layer if the flow needs business logic
-- A Vaadin view (SearchCatalogView) in the ui package, wired to MainLayout
-- DTOs / records for the data passed between layers
-
-Run the app via TestApplication (in this case TestSkills4shubApplication.java) from your IDE and click through the flow. You should be able to type a query, see the Grid filter, and see the results sorted as the spec requires.
+- AbstractBrowserlessTest.java must be created on test/java/ai/sinai/aivoiai/skills/hub/skills4shub/core/ui
+- This file is required by the skill in order to properly create the test case using the skills
+- The content of this file must be always the same no matter the project (excluging the import of the TestcontainersConfiguration which will be updated accordingly)
 
 NOTE: In some IDE's like visual studio, the gereated classes might not be recognized by the editor. In this case run ./mvnw generate-sources
 
