@@ -66,4 +66,87 @@ public class SkillRepository {
                 .fetchOptional(Records.mapping(SkillDto::new))
                 .orElse(null);
     }
+
+    /**
+     * Searches skills by topic, author name, or keyword.
+     * Only skills with PENDING or VERIFIED status are returned.
+     * Search is case-insensitive.
+     *
+     * @param query the search query string
+     * @return list of matching skill DTOs ordered by relevance
+     */
+    public List<SkillDto> searchSkills(String query) {
+        return ctx.select(
+                        SKILL.ID,
+                        SKILL.TITLE,
+                        SKILL.DESCRIPTION,
+                        USER.FIRST_NAME.concat(" ").concat(USER.LAST_NAME).as("authorName"),
+                        SKILL.VERIFICATION_STATUS,
+                        SKILL.CREATED_AT
+                )
+                .from(SKILL)
+                .join(USER)
+                .on(SKILL.AUTHOR_ID.eq(USER.ID))
+                .where(SKILL.TITLE.likeIgnoreCase("%" + query + "%")
+                        .or(USER.FIRST_NAME.likeIgnoreCase("%" + query + "%"))
+                        .or(USER.LAST_NAME.likeIgnoreCase("%" + query + "%"))
+                        .or(SKILL.DESCRIPTION.likeIgnoreCase("%" + query + "%")))
+                .and(SKILL.VERIFICATION_STATUS.in("PENDING", "VERIFIED"))
+                .orderBy(SKILL.CREATED_AT.desc())
+                .fetch(Records.mapping(SkillDto::new));
+    }
+
+    /**
+     * Searches skills by author name only.
+     * Only skills with PENDING or VERIFIED status are returned.
+     * Search is case-insensitive.
+     *
+     * @param authorName the author name to search for
+     * @return list of matching skill DTOs ordered by relevance
+     */
+    public List<SkillDto> searchSkillsByAuthor(String authorName) {
+        return ctx.select(
+                        SKILL.ID,
+                        SKILL.TITLE,
+                        SKILL.DESCRIPTION,
+                        USER.FIRST_NAME.concat(" ").concat(USER.LAST_NAME).as("authorName"),
+                        SKILL.VERIFICATION_STATUS,
+                        SKILL.CREATED_AT
+                )
+                .from(SKILL)
+                .join(USER)
+                .on(SKILL.AUTHOR_ID.eq(USER.ID))
+                .where(USER.FIRST_NAME.likeIgnoreCase("%" + authorName + "%")
+                        .or(USER.LAST_NAME.likeIgnoreCase("%" + authorName + "%")))
+                .and(SKILL.VERIFICATION_STATUS.in("PENDING", "VERIFIED"))
+                .orderBy(SKILL.CREATED_AT.desc())
+                .fetch(Records.mapping(SkillDto::new));
+    }
+
+    /**
+     * Searches skills by topic/title only.
+     * Only skills with PENDING or VERIFIED status are returned.
+     * Search is case-insensitive.
+     *
+     * @param topic the topic to search for
+     * @return list of matching skill DTOs ordered by relevance
+     */
+    public List<SkillDto> searchSkillsByTopic(String topic) {
+        return ctx.select(
+                        SKILL.ID,
+                        SKILL.TITLE,
+                        SKILL.DESCRIPTION,
+                        USER.FIRST_NAME.concat(" ").concat(USER.LAST_NAME).as("authorName"),
+                        SKILL.VERIFICATION_STATUS,
+                        SKILL.CREATED_AT
+                )
+                .from(SKILL)
+                .join(USER)
+                .on(SKILL.AUTHOR_ID.eq(USER.ID))
+                .where(SKILL.TITLE.likeIgnoreCase("%" + topic + "%")
+                        .or(SKILL.DESCRIPTION.likeIgnoreCase("%" + topic + "%")))
+                .and(SKILL.VERIFICATION_STATUS.in("PENDING", "VERIFIED"))
+                .orderBy(SKILL.CREATED_AT.desc())
+                .fetch(Records.mapping(SkillDto::new));
+    }
 }
