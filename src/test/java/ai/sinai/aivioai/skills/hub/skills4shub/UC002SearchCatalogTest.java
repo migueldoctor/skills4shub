@@ -1,20 +1,19 @@
 package ai.sinai.aivioai.skills.hub.skills4shub;
 
+import ai.sinai.aivioai.skills.hub.skills4shub.core.ui.AbstractBrowserlessTest;
 import ai.sinai.aivioai.skills.hub.skills4shub.usecase.UseCase;
+import ai.sinai.aivioai.skills.hub.skills4shub.views.SkillListView;
+import org.springframework.boot.test.context.SpringBootTest;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.html.H2;
 import com.vaadin.flow.component.html.H3;
 import com.vaadin.flow.component.html.Paragraph;
-import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.component.grid.Grid;
-import ai.sinai.aivioai.skills.hub.skills4shub.core.ui.AbstractBrowserlessTest;
-import ai.sinai.aivioai.skills.hub.skills4shub.views.SkillListView;
 import org.jooq.DSLContext;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -27,7 +26,7 @@ class UC002SearchCatalogTest extends AbstractBrowserlessTest {
 
     @BeforeEach
     void setupTestData() {
-        // Insert test user
+        // Insert test use  r
         ctx.execute("INSERT INTO \"USER\" (id, email, password, first_name, last_name, role, created_at, updated_at) VALUES (99999, 'test.author@example.com', '$2a$10$dummy', 'Test', 'Author', 'MEMBER', NOW(), NOW()) ON CONFLICT (id) DO NOTHING");
         // Insert test skills for searching
         ctx.execute("INSERT INTO skill (id, title, description, author_id, file_path, verification_status, created_at, updated_at) VALUES (99999, 'Data Analysis using Python', 'Learn to analyze scientific data using Python programming language', 99999, '/skills/data-analysis', 'VERIFIED', NOW(), NOW()) ON CONFLICT (id) DO NOTHING");
@@ -48,9 +47,10 @@ class UC002SearchCatalogTest extends AbstractBrowserlessTest {
         // Navigate to the skills catalog view
         navigate("skills", SkillListView.class);
 
-        // Verify we're on the correct view
+        // Verify header is visible initially
         H2 header = $(H2.class).withText("Skills Catalog").single();
         assertThat(header).isNotNull();
+        assertThat(header.isVisible()).isTrue();
 
         // Find search field and enter a query
         TextField searchField = $(TextField.class).single();
@@ -59,6 +59,9 @@ class UC002SearchCatalogTest extends AbstractBrowserlessTest {
         // Find and click search button
         Button searchButton = $(Button.class).withText("Search").single();
         test(searchButton).click();
+
+        // Verify header is still visible after searching
+        assertThat(header.isVisible()).isTrue();
 
         // Verify grid has filtered results
         Grid<?> skillGrid = $(Grid.class).single();
@@ -71,6 +74,11 @@ class UC002SearchCatalogTest extends AbstractBrowserlessTest {
         // Navigate to the skills catalog view
         navigate("skills", SkillListView.class);
 
+        // Verify header is visible initially
+        H2 header = $(H2.class).withText("Skills Catalog").single();
+        assertThat(header).isNotNull();
+        assertThat(header.isVisible()).isTrue();
+
         // Find search field and enter author name
         TextField searchField = $(TextField.class).single();
         test(searchField).setValue("Test");
@@ -78,6 +86,9 @@ class UC002SearchCatalogTest extends AbstractBrowserlessTest {
         // Find and click search button
         Button searchButton = $(Button.class).withText("Search").single();
         test(searchButton).click();
+
+        // Verify header is still visible after searching
+        assertThat(header.isVisible()).isTrue();
 
         // Verify grid shows all skills by this author
         Grid<?> skillGrid = $(Grid.class).single();
@@ -90,6 +101,11 @@ class UC002SearchCatalogTest extends AbstractBrowserlessTest {
         // Navigate to the skills catalog view
         navigate("skills", SkillListView.class);
 
+        // Verify header is visible initially
+        H2 header = $(H2.class).withText("Skills Catalog").single();
+        assertThat(header).isNotNull();
+        assertThat(header.isVisible()).isTrue();
+
         // Find search field and enter lowercase query
         TextField searchField = $(TextField.class).single();
         test(searchField).setValue("statistics");
@@ -97,6 +113,9 @@ class UC002SearchCatalogTest extends AbstractBrowserlessTest {
         // Find and click search button
         Button searchButton = $(Button.class).withText("Search").single();
         test(searchButton).click();
+
+        // Verify header is still visible after searching
+        assertThat(header.isVisible()).isTrue();
 
         // Verify grid has filtered results (case insensitive)
         Grid<?> skillGrid = $(Grid.class).single();
@@ -109,6 +128,11 @@ class UC002SearchCatalogTest extends AbstractBrowserlessTest {
         // Navigate to the skills catalog view
         navigate("skills", SkillListView.class);
 
+        // Verify header is visible initially
+        H2 header = $(H2.class).withText("Skills Catalog").single();
+        assertThat(header).isNotNull();
+        assertThat(header.isVisible()).isTrue();
+
         // Find search field and enter a query that won't match
         TextField searchField = $(TextField.class).single();
         test(searchField).setValue("nonexistentkeyword");
@@ -116,6 +140,9 @@ class UC002SearchCatalogTest extends AbstractBrowserlessTest {
         // Find and click search button
         Button searchButton = $(Button.class).withText("Search").single();
         test(searchButton).click();
+
+        // Verify header is still visible after no results
+        assertThat(header.isVisible()).isTrue();
 
         // Verify "No skills found" message is shown
         assertThat($(H3.class).withText("No skills found matching your search").exists()).isTrue();
@@ -134,6 +161,11 @@ class UC002SearchCatalogTest extends AbstractBrowserlessTest {
         // Navigate to the skills catalog view
         navigate("skills", SkillListView.class);
 
+        // Verify header is visible initially
+        H2 header = $(H2.class).withText("Skills Catalog").single();
+        assertThat(header).isNotNull();
+        assertThat(header.isVisible()).isTrue();
+
         // Perform a search to filter results
         TextField searchField = $(TextField.class).single();
         test(searchField).setValue("python");
@@ -149,6 +181,12 @@ class UC002SearchCatalogTest extends AbstractBrowserlessTest {
         Button clearButton = $(Button.class).withText("Clear").single();
         test(clearButton).click();
 
+        // Verify header is still visible after clearing
+        header = $(H2.class).withText("Skills Catalog").single();
+        assertThat(header).isNotNull();
+        assertThat(header.isVisible()).isTrue();
+        
+
         // Verify all skills are displayed
         assertThat(skillGrid.getDataProvider().fetch(new com.vaadin.flow.data.provider.Query<>()).count()).isEqualTo(3);
     }
@@ -159,12 +197,20 @@ class UC002SearchCatalogTest extends AbstractBrowserlessTest {
         // Navigate to the skills catalog view
         navigate("skills", SkillListView.class);
 
+        // Verify header is visible initially
+        H2 header = $(H2.class).withText("Skills Catalog").single();
+        assertThat(header).isNotNull();
+        assertThat(header.isVisible()).isTrue();
+
         // Find search field and enter a query
         TextField searchField = $(TextField.class).single();
         test(searchField).setValue("machine");
 
         // Press Enter key to trigger search
         fireShortcut(com.vaadin.flow.component.Key.ENTER);
+
+        // Verify header is still visible after searching
+        assertThat(header.isVisible()).isTrue();
 
         // Verify grid has filtered results
         Grid<?> skillGrid = $(Grid.class).single();

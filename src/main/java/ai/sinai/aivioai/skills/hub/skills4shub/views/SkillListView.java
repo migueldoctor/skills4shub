@@ -26,6 +26,7 @@ import java.util.List;
 public class SkillListView extends VerticalLayout {
 
     private final SkillRepository skillRepository;
+    private final VerticalLayout header;
     private final Grid<SkillDto> skillGrid;
     private final TextField searchField;
     private final Button searchButton;
@@ -35,6 +36,7 @@ public class SkillListView extends VerticalLayout {
 
     public SkillListView(SkillRepository skillRepository) {
         this.skillRepository = skillRepository;
+        this.header = createHeader();
         this.skillGrid = new Grid<>();
         this.searchField = new TextField();
         this.searchButton = new Button("Search");
@@ -44,7 +46,7 @@ public class SkillListView extends VerticalLayout {
         configureGrid();
         updateSkillList();
 
-        add(createHeader(), createSearchLayout(), skillGrid);
+        add(header, createSearchLayout(), skillGrid);
     }
 
     private void configureSearchField() {
@@ -122,13 +124,14 @@ public class SkillListView extends VerticalLayout {
             skillGrid.setItems(List.of());
             skillGrid.setVisible(false);
             remove(skillGrid);
+            // Add the empty state after the header
             add(emptyState);
         } else {
             skillGrid.setItems(allSkills);
             skillGrid.setVisible(true);
             // Remove any existing empty state layout
             getChildren().forEach(child -> {
-                if (child instanceof VerticalLayout) {
+                if (child instanceof VerticalLayout && child != header) {
                     remove(child);
                 }
             });

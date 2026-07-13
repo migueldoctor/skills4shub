@@ -32,8 +32,8 @@ rectangle "Skills4SHub" {
 }
 
 public --> UC001
-public --> UC002
-public --> UC003
+UC001 <.. UC002 : <<extends>>
+UC001 <.. UC003 : <<extends>>
 UC004 <.. UC007 : <<extends>>
 UC004 <.. UC008 : <<extends>>
 UC004 <.. UC020 : <<extends>>
