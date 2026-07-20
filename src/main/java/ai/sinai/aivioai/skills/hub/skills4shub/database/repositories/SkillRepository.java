@@ -149,4 +149,58 @@ public class SkillRepository {
                 .orderBy(SKILL.CREATED_AT.desc())
                 .fetch(Records.mapping(SkillDto::new));
     }
+
+    /**
+     * Retrieves all skills filtered by verification status.
+     * By default, only skills with PENDING or VERIFIED status are returned (for public users).
+     *
+     * @param status the verification status to filter by
+     * @param includeAllStatuses if true, return all status values (for admin users)
+     * @return list of skill DTOs filtered by status
+     */
+    public List<SkillDto> findByStatus(String status, boolean includeAllStatuses) {
+        if (includeAllStatuses) {
+            return ctx.select(
+                            SKILL.ID,
+                            SKILL.TITLE,
+                            SKILL.DESCRIPTION,
+                            USER.FIRST_NAME.concat(" ").concat(USER.LAST_NAME).as("authorName"),
+                            SKILL.VERIFICATION_STATUS,
+                            SKILL.CREATED_AT
+                    )
+                    .from(SKILL)
+                    .join(USER)
+                    .on(SKILL.AUTHOR_ID.eq(USER.ID))
+                    .where(SKILL.VERIFICATION_STATUS.eq(status))
+                    .orderBy(SKILL.CREATED_AT.desc())
+                    .fetch(Records.mapping(SkillDto::new));
+        } else {
+            return ctx.select(
+                            SKILL.ID,
+                            SKILL.TITLE,
+                            SKILL.DESCRIPTION,
+                            USER.FIRST_NAME.concat(" ").concat(USER.LAST_NAME).as("authorName"),
+                            SKILL.VERIFICATION_STATUS,
+                            SKILL.CREATED_AT
+                    )
+                    .from(SKILL)
+                    .join(USER)
+                    .on(SKILL.AUTHOR_ID.eq(USER.ID))
+                    .where(SKILL.VERIFICATION_STATUS.in("PENDING", "VERIFIED"))
+                    .and(SKILL.VERIFICATION_STATUS.eq(status))
+                    .orderBy(SKILL.CREATED_AT.desc())
+                    .fetch(Records.mapping(SkillDto::new));
+        }
+    }
+
+    /**
+     * Retrieves all distinct verification statuses from the catalog.
+     *
+     * @return list of unique verification status values
+     */
+    public List<String> findDistinctVerificationStatuses() {
+        return ctx.selectDistinct(SKILL.VERIFICATION_STATUS)
+                .from(SKILL)
+                .fetchInto(String.class);
+    }
 }

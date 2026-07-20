@@ -9,7 +9,7 @@ CREATE TABLE SKILL
     description         VARCHAR(2000)   NOT NULL,
     author_id           BIGINT          NOT NULL,
     file_path           VARCHAR(500)    NOT NULL UNIQUE,
-    verification_status VARCHAR(20)     NOT NULL CHECK (verification_status IN ('PENDING', 'VERIFIED', 'REJECTED')),
+    verification_status VARCHAR(20)     NOT NULL CHECK (verification_status IN ('PENDING', 'VERIFIED', 'REJECTED', 'UNVERIFIED')),
     created_at          TIMESTAMP       NOT NULL DEFAULT NOW(),
     updated_at          TIMESTAMP       NOT NULL DEFAULT NOW(),
     CONSTRAINT fk_skill_author FOREIGN KEY (author_id) REFERENCES "USER" (id)

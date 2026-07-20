@@ -11,6 +11,7 @@ import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.component.grid.Grid;
 import com.vaadin.flow.component.grid.GridVariant;
+import com.vaadin.flow.component.select.Select;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.data.provider.ListDataProvider;
 import com.vaadin.flow.component.Key;
@@ -31,8 +32,11 @@ public class SkillListView extends VerticalLayout {
     private final TextField searchField;
     private final Button searchButton;
     private final Button clearButton;
+    private final Paragraph resultCount;
+    private Select<String> statusFilter;
     private List<SkillDto> allSkills;
     private boolean isSearching = false;
+    private String currentStatusFilter = null;
 
     public SkillListView(SkillRepository skillRepository) {
         this.skillRepository = skillRepository;
@@ -41,12 +45,14 @@ public class SkillListView extends VerticalLayout {
         this.searchField = new TextField();
         this.searchButton = new Button("Search");
         this.clearButton = new Button("Clear");
+        this.resultCount = new Paragraph();
 
         configureSearchField();
+        configureStatusFilter();
         configureGrid();
         updateSkillList();
 
-        add(header, createSearchLayout(), skillGrid);
+        add(header, createSearchLayout(), skillGrid, resultCount);
     }
 
     private void configureSearchField() {
@@ -58,6 +64,27 @@ public class SkillListView extends VerticalLayout {
         searchButton.addClickListener(event -> performSearch());
         searchButton.addClickShortcut(Key.ENTER);
         clearButton.addClickListener(event -> clearSearch());
+    }
+
+    private void configureStatusFilter() {
+        statusFilter = new Select<>();
+        statusFilter.setLabel("Status");
+        statusFilter.setPlaceholder("All Statuses");
+        statusFilter.setWidth("200px");
+
+        // Add "All Statuses" as the first option, then get distinct statuses from repository
+        List<String> statuses = skillRepository.findDistinctVerificationStatuses();
+        List<String> allItems = new java.util.ArrayList<>();
+        allItems.add("All Statuses");
+        allItems.addAll(statuses);
+        statusFilter.setItems(allItems);
+
+        statusFilter.setItemLabelGenerator(item -> item);
+        statusFilter.addValueChangeListener(event -> {
+            String selectedStatus = event.getValue();
+            currentStatusFilter = selectedStatus != null && !selectedStatus.equals("All Statuses") ? selectedStatus : null;
+            updateSkillList();
+        });
     }
 
     private void configureGrid() {
@@ -76,7 +103,7 @@ public class SkillListView extends VerticalLayout {
         searchLayout.setAlignItems(Alignment.CENTER);
 
         searchField.setWidth("400px");
-        searchLayout.add(searchField, searchButton, clearButton);
+        searchLayout.add(searchField, searchButton, clearButton, statusFilter);
 
         return searchLayout;
     }
@@ -108,22 +135,28 @@ public class SkillListView extends VerticalLayout {
 
     private void clearSearch() {
         searchField.clear();
+        statusFilter.clear();
         isSearching = false;
+        currentStatusFilter = null;
         updateSkillList();
     }
 
     private void updateSkillList() {
         isSearching = false;
-        allSkills = skillRepository.findAllWithAuthors();
+        if (currentStatusFilter != null && !currentStatusFilter.isEmpty()) {
+            allSkills = skillRepository.findByStatus(currentStatusFilter, false);
+        } else {
+            allSkills = skillRepository.findAllWithAuthors();
+        }
         updateGridWithData();
     }
 
     private void updateGridWithData() {
         if (allSkills.isEmpty()) {
             VerticalLayout emptyState = createEmptyState();
-            skillGrid.setItems(List.of());
             skillGrid.setVisible(false);
             remove(skillGrid);
+            remove(resultCount);
             // Add the empty state after the header
             add(emptyState);
         } else {
@@ -135,6 +168,9 @@ public class SkillListView extends VerticalLayout {
                     remove(child);
                 }
             });
+            // Update result count
+            resultCount.setText("Results: " + allSkills.size());
+            add(resultCount);
         }
     }
 
@@ -147,15 +183,23 @@ public class SkillListView extends VerticalLayout {
             emptyState.add(new Paragraph("Try broader search terms or alternative keywords."));
             emptyState.add(new Paragraph("Suggested search terms: Java, Spring, Testing, Database"));
         } else {
-            emptyState.add(new Paragraph("No skills available in the catalog. Skills providers are encouraged to contribute!"));
+            // Show different messages based on whether user was filtering
+            if (currentStatusFilter != null && !currentStatusFilter.isEmpty()) {
+                // User was filtering by status
+                emptyState.add(new H3("No skills found with the selected status"));
+                emptyState.add(new Paragraph("Try a different status filter or browse all skills."));
+                emptyState.add(new Paragraph("Suggested filters: VERIFIED, PENDING"));
+            } else {
+                // No skills available at all (catalog empty)
+                emptyState.add(new H3("No skills available in the catalog"));
+                emptyState.add(new Paragraph("Skills providers can contribute their skills to help others discover their expertise."));
+                emptyState.add(new Paragraph("Suggested skill areas: Java, Spring, Testing, Database"));
+            }
         }
 
         Button browseAllButton = new Button("Browse All Skills");
         browseAllButton.addClickListener(e -> clearSearch());
         emptyState.add(browseAllButton);
-
-        Paragraph resultCount = new Paragraph("Results: " + allSkills.size());
-        emptyState.add(resultCount);
 
         return emptyState;
     }

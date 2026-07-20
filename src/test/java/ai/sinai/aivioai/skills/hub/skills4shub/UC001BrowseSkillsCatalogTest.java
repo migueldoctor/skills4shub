@@ -2,6 +2,7 @@ package ai.sinai.aivioai.skills.hub.skills4shub;
 
 import ai.sinai.aivioai.skills.hub.skills4shub.usecase.UseCase;
 import com.vaadin.flow.component.html.H2;
+import com.vaadin.flow.component.html.H3;
 import com.vaadin.flow.component.html.Paragraph;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.grid.Grid;
@@ -74,7 +75,7 @@ class UC001BrowseSkillsCatalogTest extends AbstractBrowserlessTest {
         assertThat(header).isNotNull();
 
         // Verify "No skills available" message is shown
-        assertThat($(Paragraph.class).withTextContaining("No skills available in the catalog").exists()).isTrue();
+        assertThat($(H3.class).withText("No skills available in the catalog").exists()).isTrue();
     }
 
     @Test
