@@ -1,0 +1,14 @@
+/* Import Aura theme variables */
+@import url('vaadin-theme:aura');
+
+/* Custom styles can be added here */
+:root {
+  /* Add your custom CSS variables here */
+}
+
+/* Custom component styles */
+.sp-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
